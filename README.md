@@ -1,14 +1,16 @@
-# Welcome to your Lovable project
+# Close Companion (69)
+
+Close Assistant web app for accounting teams. Include an interactive checklist categorized by Financial Areas (Bank Reconciliation, Accounts Payable, Accounts Receivable, Payroll, General Ledger). Add a progress bar at the top showing overall completion percentage, due dates, status badges (Pending, In Progress, Completed), assignee tags, and a notes drawer for each task. Use a clean, modern financial dashboard UI with Tailwind CSS
 
 This project was built with [Lovable](https://lovable.dev).
 
 ## Build with Lovable
 
-Open your project in the [Lovable editor](https://lovable.dev) and keep building.
+Continue developing this project in the [Lovable editor](https://lovable.dev/projects/2752e03a-e5f8-4822-a1e4-0a01ebea5252).
 
 - **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: connect the project to GitHub and every change made in Lovable is committed straight to your repository.
-- **Full ownership**: this code is yours. Push to your repository and your changes sync back into Lovable, ready for your next prompt.
+- **Stay in sync**: every change made in Lovable is committed straight to this repository.
+- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
 
 ## Development
 
@@ -20,10 +22,3 @@ cd <repository-name>
 npm i
 npm run dev
 ```
-
-## Built with
-
-- TanStack Start
-- TypeScript
-- React
-- Tailwind CSS
