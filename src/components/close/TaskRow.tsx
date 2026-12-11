@@ -1,7 +1,7 @@
 import { Checkbox } from "@/components/ui/checkbox";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { CalendarDays, StickyNote } from "lucide-react";
+import { CalendarDays, Pencil, StickyNote } from "lucide-react";
 import { STATUSES, type CloseTask, type Status } from "@/lib/close-tasks";
 import { cn } from "@/lib/utils";
 
@@ -20,9 +20,10 @@ interface Props {
   overdue: boolean;
   onStatus: (s: Status) => void;
   onOpenNotes: () => void;
+  onEdit: () => void;
 }
 
-export function TaskRow({ task, overdue, onStatus, onOpenNotes }: Props) {
+export function TaskRow({ task, overdue, onStatus, onOpenNotes, onEdit }: Props) {
   const done = task.status === "Completed";
   const due = new Date(`${task.due}T00:00:00`).toLocaleDateString("en-US", { month: "short", day: "numeric" });
   return (
@@ -58,6 +59,9 @@ export function TaskRow({ task, overdue, onStatus, onOpenNotes }: Props) {
               ))}
             </SelectContent>
           </Select>
+          <Button variant="ghost" size="sm" className="h-7 gap-1 px-2 text-xs" onClick={onEdit} aria-label={`Edit ${task.title}`}>
+            <Pencil className="size-3.5" /> Edit
+          </Button>
           <Button variant="ghost" size="sm" className="h-7 gap-1 px-2 text-xs" onClick={onOpenNotes}>
             <StickyNote className={cn("size-3.5", task.notes && "text-primary")} />
             Notes{task.notes ? " •" : ""}

@@ -4,9 +4,10 @@ import { Progress } from "@/components/ui/progress";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
-import { Landmark, FileText, Receipt, Users, BookOpen, RotateCcw } from "lucide-react";
+import { Landmark, FileText, Receipt, Users, BookOpen, RotateCcw, Plus } from "lucide-react";
 import { AREAS, SEED_TASKS, completionPercent, type Area, type CloseTask, type Status } from "@/lib/close-tasks";
 import { TaskRow } from "@/components/close/TaskRow";
+import { TaskDialog, type TaskDraft } from "@/components/close/TaskDialog";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -36,13 +37,20 @@ function Index() {
   const [loaded, setLoaded] = useState(false);
   const [notesId, setNotesId] = useState<string | null>(null);
   const [today, setToday] = useState("");
+  const [editing, setEditing] = useState<CloseTask | null>(null);
+  const [dialogOpen, setDialogOpen] = useState(false);
+  const saveDraft = (d: TaskDraft) => {
+    if (editing) update(editing.id, d);
+    else setTasks((prev) => [...prev, { ...d, id: `t${Date.now()}`, status: "Pending", notes: "" }]);
+    setDialogOpen(false);
+  };
 
   useEffect(() => {
     const raw = localStorage.getItem(KEY);
     if (raw) {
       try {
         const parsed: unknown = JSON.parse(raw);
-        if (Array.isArray(parsed)) setTasks(SEED_TASKS.map((seed) => { const saved: unknown = parsed.find((p: { id?: unknown }) => p?.id === seed.id); return isTask(saved) ? saved : seed; }));
+        if (Array.isArray(parsed)) setTasks(parsed.filter(isTask));
       } catch {
         /* ignore corrupt storage */
       }
@@ -81,6 +89,11 @@ function Index() {
             </div>
           </div>
           <Progress value={pct} className="mt-3 h-2.5" aria-label="Overall completion" />
+          <div className="mt-3 flex justify-end">
+            <Button size="sm" className="gap-1.5" onClick={() => { setEditing(null); setDialogOpen(true); }}>
+              <Plus className="size-4" /> Add Task
+            </Button>
+          </div>
         </div>
       </header>
 
@@ -123,6 +136,7 @@ function Index() {
                     overdue={today !== "" && task.due < today}
                     onStatus={(s) => update(task.id, { status: s })}
                     onOpenNotes={() => setNotesId(task.id)}
+                    onEdit={() => { setEditing(task); setDialogOpen(true); }}
                   />
                 ))}
               </ul>
@@ -136,6 +150,8 @@ function Index() {
           </Button>
         </div>
       </main>
+
+      <TaskDialog open={dialogOpen} task={editing} onClose={() => setDialogOpen(false)} onSave={saveDraft} />
 
       <Sheet open={active !== undefined} onOpenChange={(o) => !o && setNotesId(null)}>
         <SheetContent className="w-full sm:max-w-md">
@@ -166,5 +182,7 @@ function Index() {
 }
 
 function isTask(v: unknown): v is CloseTask {
-  return typeof v === "object" && v !== null && "id" in v && "status" in v && "notes" in v;
+  if (typeof v !== "object" || v === null) return false;
+  const r: Record<string, unknown> = { ...v };
+  return ["id", "title", "assignee", "due", "status", "notes", "area"].every((k) => typeof r[k] === "string");
 }

@@ -1,0 +1,3 @@
+- [x] Edit task
+- [x] + Add Task
+- [x] localStorage persistence

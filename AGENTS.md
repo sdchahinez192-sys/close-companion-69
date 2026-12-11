@@ -45,3 +45,7 @@ Common findings:
   handler.
 - Component defined inside a component: move it to module level.
 - File over 600 lines: move a component, hook or helper into its own file.
+
+## Close Assistant
+- Tasks persist in browser localStorage (key `close-assistant-tasks`); no backend yet — user asked for on-device saving.
+- Task logic lives in src/lib/close-tasks.ts; UI pieces in src/components/close/.
